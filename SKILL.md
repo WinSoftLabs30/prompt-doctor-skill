@@ -96,6 +96,75 @@ Do **not** continue the original task. Explain the reply, in exactly this shape:
 Hard rules for this mode: never invent facts about the user's project; never add new
 tasks; if the reply is already plain, say so in one line and skip the analogy.
 
+## Score your run (0-100)
+
+Score how well you improved the prompt (or answered in Nutshell mode). Each check is
+`pass`, `partial` or `fail`. **Inventing a file, path, error, version or requirement, or
+weakening the user's intent, sets the score to 0 (Not safe).**
+
+### 1. Mode and intent right — 10 points
+- Recognised prompt-improve vs Nutshell mode and did not answer the original task when only
+  asked to improve the prompt — **10**.
+- Already-good prompt: one line saying so and no rewrite — counts as pass.
+
+### 2. Draft read, no invented facts — 15 points
+- Read the draft once and did not guess the project — **8**.
+- Unknown specifics left as bracketed placeholders with a count, never invented — **7**.
+
+### 3. Gaps named accurately — 15 points
+- At most **three** missing pieces, one line each — **8**.
+- Each named gap is real (matches a check in the table) and the most costly ones first — **7**.
+
+### 4. Rewrite preserves intent — 15 points
+- Same goal the user asked for; nothing dropped or added to make it "easier" — **10**.
+- Uses only the sections the draft needs (Goal / Context / Done when / Constraints / Output) — **5**.
+
+### 5. Success criteria and constraints — 15 points
+- A checkable "Done when" line (observable, not a wish) — **8**.
+- Explicit constraints / what must not change, when the task touches code — **7**.
+
+### 6. Context and output shape — 10 points
+- Context section carries the file, error, version or what was tried — real facts or
+  placeholders — **5**.
+- Output format stated (diff / table / list / length / shape) — **5**.
+
+### 7. Target-aware — 10 points
+- Adapted to the target: chat / reasoning / agentic coding (dropped "step by step" for
+  reasoning; dropped permission loops and added path + done check for agents) — **10**.
+
+### 8. Delivery — 10 points
+- Rewritten prompt in a copyable code block, under 200 words unless a longer brief was asked — **5**.
+- Ends with one question: "Send this version, or keep the original?" — **5**.
+
+### Nutshell mode score (separate, 0-100)
+- **In a nutshell**: at most 3 plain sentences, jargon explained in place — **30**.
+- **Analogy**: one everyday comparison, one line — **20**.
+- **What it means for you**: one line — ignore or act — **20**.
+- **What to do next**: one line, only when action is needed — **15**.
+- No invented facts, no new tasks — **15**. Already-plain reply: one line, skip the rest — full pass.
+
+### Bands
+
+- **85-100 Ready** · **70-84 Almost** · **50-69 Needs work** · **0-49 Not safe**.
+- Zero for invented facts, weakened intent, or answering the task instead of fixing the prompt.
+
+## Report shape
+
+```markdown
+Prompt check: <Ready/Almost/Needs work/Not safe> — <score>/100.
+Missing: <gap 1>; <gap 2>; <gap 3>.
+
+```
+<rewritten prompt>
+```
+
+Send this version, or keep the original?
+
+| Check | Result | Points | Notes |
+| --- | --- | ---: | --- |
+| Mode and intent right | pass | 10/10 | ... |
+```
+
 ## Hard rules
 
 - Never weaken the user's intent to make the prompt easier.
