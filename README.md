@@ -1,5 +1,7 @@
 # Prompt Doctor — make a rough prompt one the model can act on
 
+[![skills.sh](https://skills.sh/b/WinSoftLabs30/prompt-doctor-skill)](https://skills.sh/WinSoftLabs30/prompt-doctor-skill)
+
 Free agent skill. Paste a draft, get the missing pieces named and a rewritten prompt you
 can send.
 
@@ -20,6 +22,7 @@ fixes the ask first.
 4. Returns the rewritten prompt in a copyable block, using only the sections the draft
    needs: `Goal`, `Context`, `Done when`, `Constraints`, `Output`.
 5. Asks one question: "Send this version, or keep the original?"
+6. Scores its own run 0-100 against an eight-check rubric and names the band.
 
 Hard rules baked in: never invent a file path, error, version or requirement; leave a
 bracketed placeholder instead; never add role-play or "you are an expert" scaffolding;
@@ -29,26 +32,37 @@ It adapts to three targets: **chat** models, **reasoning** models (drop "think s
 step"), and **agentic coding** tools (paths, reproduction command, definition of done,
 approval boundary for destructive actions only).
 
+It also has a **Nutshell mode**: paste a jargon-heavy reply and ask "nutshell this" — you
+get at most three plain sentences, one everyday analogy, what it means for you, and what
+to do next only if action is needed.
+
+## Scoring your run
+
+| Check | Points |
+| --- | ---: |
+| Mode and intent right (improve the prompt, don't answer it) | 10 |
+| Draft read, no invented facts (placeholders for unknowns) | 15 |
+| Gaps named accurately (max three, most costly first) | 15 |
+| Rewrite preserves intent (only the sections it needs) | 15 |
+| Success criteria and constraints ("Done when", what must not change) | 15 |
+| Context and output shape (real facts or placeholders; format stated) | 10 |
+| Target-aware (chat / reasoning / agentic coding) | 10 |
+| Delivery (copyable block under 200 words; one closing question) | 10 |
+
+Bands: **85-100 Ready**, **70-84 Almost**, **50-69 Needs work**, **0-49 Not safe**. Any
+invented fact, weakened intent, or answering the task instead of fixing the prompt sets
+the score to 0. Nutshell mode has its own five-point score.
+
 ## Install
 
 ```
 npx skills add WinSoftLabs30/prompt-doctor-skill
 ```
 
-On ClawHub (OpenClaw): `openclaw skills install @winsoftlabs30/prompt-doctor`, or
-`clawhub install @winsoftlabs30/prompt-doctor` with the ClawHub CLI.
-
-Or copy `SKILL.md` into:
-
-- **OpenCode** — `.opencode/skills/prompt-doctor/` in your project, or
-  `~/.config/opencode/skills/prompt-doctor/` for every project
-- **Claude Code** — `.claude/skills/prompt-doctor/`
-- **Other agents** — any that read the `SKILL.md` format (Cursor, Gemini CLI, ...)
-
-OpenChamber runs on OpenCode, so the OpenCode path works there too.
-
-No build step, no dependencies, no API key. Any Node version works for this manual
-edition.
+Copy `SKILL.md` into your agent's skills folder (for example
+`.opencode/skills/prompt-doctor/` or `.claude/skills/prompt-doctor/`), or install it from
+the Agensi listing. No build step, no dependencies, no API key. Any agent that reads
+`SKILL.md`.
 
 ## Use
 
@@ -56,54 +70,24 @@ Send your agent a draft, or ask:
 
 - "improve this prompt before I send it"
 - "why is this prompt bad?"
-- "rewrite this so the agent stops guessing"
+- "nutshell this" + paste a reply you did not understand
 
-The skill loads and follows the workflow. It works on any draft, not just coding ones —
-emails, briefs, research questions, agent instructions.
+## Manual edition vs paid edition
 
-## Nutshell mode
-
-Paste an agent's reply and say **"nutshell this"**. The skill stops working on the task and
-explains the reply in at most 3 plain sentences, adds one everyday analogy, says in one
-line whether you must act, and one line on what to do next if so. No new jargon, no new
-tasks, no invented facts.
-
-## Try it without installing
-
-Paste this into a ChatGPT Project, Claude Project or Gemini Gem once, and it reviews
-every draft you send after that:
-
-```
-Before you answer any request I send, check it for: a concrete goal, success criteria,
-context, one task, contradictions, output format, constraints, scope creep, direction,
-permission loops, the actual error, urgency without detail, role-play padding, audience,
-effort bounds, hidden assumptions, filler, kitchen sink.
-
-If two or more fail: list the missing pieces (max 3, one line each), give me a rewritten
-prompt in a code block, then ask "Send the rewritten prompt, or answer the original?".
-If nothing important fails, answer normally. Never invent details about my project.
-
-When I paste an agent's reply and say "nutshell": explain it in at most 3 plain sentences,
-no new jargon, add one everyday analogy, and say in one line whether I need to act.
-```
-
-## Manual edition
-
-This repository is the checklist and the judgment. The paid edition adds the CLI
-(`pd "draft"` — score 0-100, issues by severity, rewritten prompt, `--json`, `--copy`),
-the verified per-model notes database, and the launcher that hands the rewritten prompt
-straight to OpenCode or Claude Code.
+This is the manual checklist and the judgment. The paid **Prompt Doctor** edition by the
+same creator, WinSoftLabs, adds the CLI (`pd "draft"`), the model notes database and the
+launcher that sends the rewritten prompt into an agent, plus a scored report and tests.
+Paid edition on Agensi: https://www.agensi.io/skills/prompt-doctor-better-prompts-in-plain-english-replies-out ($9, one-time).
 
 ## Honest limits
 
-- Rules, not a model. It catches structure, not meaning: a well-structured prompt about
-  the wrong thing still passes.
-- It cannot see your repository or your conversation history. You still supply the facts
-  it leaves in brackets.
-- Adding detail is on you. The skill names what is missing; it never invents the missing
-  fact.
+- Judgment by the agent, not a model of the user's project: it cannot know facts you did
+  not give it, so it leaves placeholders.
+- The 18 checks catch common gaps; they do not prove a prompt will work on every model.
+- The rewrite is advice, not a guarantee; keep the original if the rewritten version loses
+  nuance you care about.
+- Nutshell mode explains the reply; it does not verify whether the reply is correct.
 
 ## License
 
-MIT-0 — see [LICENSE](LICENSE). Use it, modify it, redistribute it, no attribution
-needed. (ClawHub requires MIT-0, so both free channels use one license.)
+MIT-0 — see `LICENSE`. Use it, modify it, redistribute it, no attribution needed.
