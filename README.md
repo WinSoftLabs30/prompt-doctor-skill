@@ -77,7 +77,7 @@ Send your agent a draft, or ask:
 This is the manual checklist and the judgment. The paid **Prompt Doctor** edition by the
 same creator, WinSoftLabs, adds the CLI (`pd "draft"`), the model notes database and the
 launcher that sends the rewritten prompt into an agent, plus a scored report and tests.
-Paid edition on Agensi: https://www.agensi.io/skills/prompt-doctor-better-prompts-in-plain-english-replies-out ($9, one-time).
+Paid edition on Agensi: https://www.agensi.io/skills/prompt-doctor-turn-rough-prompts-into-clear-ones ($9, one-time).
 
 ## Honest limits
 
